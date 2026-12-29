@@ -1,4 +1,4 @@
-# Show Rumba Latina — Sitio Web Oficial (v2.2)
+# Show Rumba Latina — Sitio Web Oficial (v3.0)
 
 Portal web de alto alcance, conversión y difusión audiovisual para la agrupación musical **Show Rumba Latina** (Huancayo, Perú), bajo la dirección de **Jesús Alberto Rojas Ochoa**.
 
@@ -9,47 +9,88 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 ## 🎵 Información Verificada de la Agrupación
 * **Director General y Voz Principal:** Jesús Alberto Rojas Ochoa.
 * **Reconocimiento Institucional (2026):** Diploma de Reconocimiento otorgado por la **Oficina de Enlace con los Gobiernos Regionales y Locales del Congreso de la República** en el marco del *I Encuentro Interprovincial de Músicos y Cultores de la Región Junín* (26 de febrero de 2026, Auditorio de la Municipalidad Provincial de Huancayo).
-* **Trayectoria Documentada:** +15 años (registros verificados en YouTube desde abril de 2011).
+* **Trayectoria Documentada:** +15 años (registros verificados desde 2011 hasta shows recientes 2026).
 * **Sede y Cobertura:** Huancayo Metropolitano, Valle del Mantaro (El Tambo, Chilca, Jauja, Concepción, Chupaca), Región Junín / Selva Central y giras a nivel nacional.
 * **Contacto Directo / WhatsApp:** `+51 964 966 904`.
 * **Canales Oficiales:**
   * [Facebook Agrupación: /showrumbalatinahuancayo/](https://www.facebook.com/showrumbalatinahuancayo/)
   * [Facebook Artista: /showrumbalatina/](https://www.facebook.com/showrumbalatina/)
   * [Instagram: @showrumbalatina](https://www.instagram.com/showrumbalatina/)
-  * [YouTube: @BETOCANTARO4](https://www.youtube.com/@BETOCANTARO4) (9 presentaciones oficiales embebidas)
-* **5 Géneros Verificados:** Cumbia de antología y actual, Salsa & Merengue, Santiago & Folclore del Mantaro, Rock en Español & Hora Loca, y Boleros & Clásicos del Recuerdo (*Camino del Puente*, *Intruso Corazón*, *Loco por ti*, *Mis 18 Años*).
+  * [YouTube: @BETOCANTARO4](https://www.youtube.com/@BETOCANTARO4) (7 presentaciones históricas embebidas)
+* **5 Géneros Verificados:** Cumbia de antología y actual, Salsa & Merengue, Santiago & Folclore del Mantaro, Rock en Español & Hora Loca, y Boleros & Clásicos del Recuerdo (*Camino del Puente*, *Intruso Corazón*, *Loco por ti*, baladas y clásicos románticos en vivo).
 
 ---
 
-## 🚀 Arquitectura v2.2 & Estándares Web Modernos ($0.00 Permanente)
-* **Fotografía Editorial AVIF / WebP / JPG:** `<picture>` optimizado con `fetchpriority="high"` exclusivo para el Hero LCP y `loading="lazy"` bajo el pliegue (incluyendo el Diploma oficial del Congreso 2026 con visor ampliado en `<dialog closedby="any">`).
-* **Videoteca Lite (0 KB de iframe inicial):** 9 videos oficiales en vivo de `@BETOCANTARO4` abiertos bajo demanda en `<dialog closedby="any">` nativo con `referrerpolicy="strict-origin-when-cross-origin"`.
+## 🚀 Arquitectura v3.0 & Estándares Web Modernos ($0.00 Permanente)
+* **Hero Editorial Split & Galería Real:** Fotografía real de la orquesta completa (`banda-escenario`) en el Hero con botón de reproducción rápida en 1 clic, retrato real del director y vocalistas (`director-elenco`) en `#nosotros`, y galería clicable de **3 fotografías oficiales distintas** (`banda-escenario`, `show-salon-luces`, `show-pista-llena`) en `AVIF / WebP / JPG` con visor `<dialog id="photo-modal" closedby="any">`.
+* **Videoteca Mixta (13 Videos, recientes primero):** 6 grabaciones recientes en vivo optimizadas en `public/videos/*.mp4` (`848×480`, H.264 `+faststart`, AAC `112k`, **`46.88 MB` total**, con posters `AVIF/WebP/JPG`) + 7 videos históricos de `@BETOCANTARO4` (`2018 → 2011`). Los temas *Mis 18 Años* y *Y Va Pasando la Vida* fueron retirados del sitio y datos.
+  * Al filtrar (`Recientes (6)`, `Show Completo`, `Voces Invitadas`, `Jesús Rojas & Boleros`), la tarjeta destacada se oculta automáticamente para evitar duplicados.
+  * El modal `<dialog id="video-modal" closedby="any">` reproduce videos locales con `<video controls playsinline preload="metadata">` (iniciando `.play()` dentro del gesto de clic para compatibilidad iOS/Safari y ejecutando `.pause()` + `load()` al cerrar) e incrusta YouTube vía `youtube-nocookie.com` con `referrerpolicy="strict-origin-when-cross-origin"`.
+* **Originales protegidos (`assets-raw/`):** Los 9 archivos crudos recibidos (incluyendo el duplicado recortado `6.22.34 PM.mp4`, archivado sin publicar) residen en `assets-raw/`, excluido en `.gitignore` para no inflar el historial Git.
+* **4 Modales `<dialog>` nativos:** Reproductor de video (`#video-modal`), Código QR (`#qr-modal`), Diploma del Congreso (`#diploma-modal`) y Visor Fotográfico (`#photo-modal`), todos con `closedby="any"` y fallback de light dismiss para Safari.
 * **Repertorio Accesible (`tabs`):** Pestañas en una sola fila con `focusgroup="tablist nomemory"`, bordes difuminados por scroll, paneles `hidden="until-found"` con `beforematch` y fallback de teclado para Safari/Firefox.
 * **Cotizador Inteligente & Kit Viral:** Fecha mínima en zona horaria `America/Lima`, formato `es-PE`, validación `:user-invalid` sincronizada con `aria-invalid`, descarga de contacto `.vcf` (vCard), botón Web Share y Código QR SVG/PNG imprimible (`errorCorrectionLevel: 'H'`).
-* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (< 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
-* **Soberanía Anti-Billing ($0.00):** Sin `.github/workflows/`; compilación local en CPU y despliegue directo por CLI.
+* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (`99 KB`, < 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml` (`lastmod: 2026-12-28`), `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
+* **Soberanía Anti-Billing ($0.00):** Sin `.github/workflows/`; compilación local en CPU y despliegue directo por CLI (`gh-pages`).
 
 ---
 
-## 🛠️ Comandos de Desarrollo y Despliegue
+## 📁 Estructura del Proyecto
+```text
+showrumbalatina.github.io/
+├── index.html                  # Documento principal (Hero split, videoteca, galería, 4 <dialog>)
+├── package.json                # Scripts Vite + gh-pages (org -> main, origin -> gh-pages)
+├── tailwind.config.js          # Paleta obsidian/gold y fuentes Outfit / Playfair Display
+├── vite.config.js              # base: './' para compatibilidad universal en GitHub Pages
+├── assets-raw/                 # (gitignored) 9 archivos originales de WhatsApp
+├── public/
+│   ├── 404.html, robots.txt, sitemap.xml, manifest.webmanifest
+│   ├── favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png
+│   ├── images/                 # Fotos reales, posters video-live-*, diploma, ambientación, OG, QR
+│   └── videos/                 # 6 MP4 H.264 +faststart AAC 112k (46.88 MB total)
+├── scripts/
+│   ├── process-media.py        # Pipeline ffmpeg reproducible para videos + fotos/posters AVIF/WebP/JPG
+│   ├── audit-site.py           # Auditoría integral local sobre dist/, JSON, SEO, a11y y regresiones
+│   ├── generate-qr.mjs         # Generador de códigos QR SVG/PNG (ECC H)
+│   ├── process-assets.py       # Procesamiento previo de ambientación/diploma/OG (Pillow)
+│   └── generate-images.py      # Generador legado de imágenes base
+└── src/
+    ├── main.js                 # Inicialización, videoteca dual, filtros sin duplicados y servicios
+    ├── style.css               # Estilos editoriales, glass-card, editorial-frame, scroll motion y tabs
+    ├── data/                   # videos.json (13), repertoire.json (5), services.json (4), faq.json (6)
+    └── modules/                # dialogs.js, tabs.js, quote-form.js, share-qr.js, accordion-motion.js
+```
+
+---
+
+## 🛠️ Comandos de Desarrollo y Despliegue (PowerShell)
 ```powershell
+# Instalar dependencias reproducibles
+npm ci
+
 # Servidor local de desarrollo
 npm run dev
+
+# Reprocesar videos MP4 y fotos/posters reales desde assets-raw/ (requiere ffmpeg en PATH)
+python -B scripts/process-media.py
 
 # Regenerar códigos QR SVG/PNG (1000x1000, ECC H)
 npm run generate:qr
 
 # Compilar y ejecutar auditoría automatizada local
-npm run build ; python scripts/audit-site.py
+npm run build; python -B scripts/audit-site.py
 
-# Desplegar a showrumbalatina.github.io (rama main)
+# Vista previa local del build de producción
+npm run preview
+
+# Desplegar a showrumbalatina.github.io (rama main en remoto org)
 npm run deploy
 
-# Desplegar en ambos repositorios (org + respaldo personal)
+# Desplegar en ambos repositorios (org/main + respaldo origin/gh-pages)
 npm run deploy:all
 ```
 
 ---
 
 ## 📸 Créditos Fotográficos
-Las fotografías atmosféricas de escenario y eventos provienen de **Wikimedia Commons** bajo licencias abiertas (`CC0`, `CC BY 2.0`, `CC BY 4.0`, `CC BY-SA 4.0`). Consulta el detalle en [public/images/README.md](public/images/README.md).
+Las fotografías reales en escenario, los 6 videos recientes y el Diploma del Congreso de la República pertenecen a **Show Rumba Latina**. Las fotografías atmosféricas complementarias provienen de **Wikimedia Commons** bajo licencias abiertas (`CC0`, `CC BY 2.0`, `CC BY 4.0`, `CC BY-SA 4.0`). Consulta el detalle en [public/images/README.md](public/images/README.md).

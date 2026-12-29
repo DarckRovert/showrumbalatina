@@ -6,6 +6,7 @@ import sys
 
 ERRORS = []
 
+
 def check(condition: bool, msg: str):
     if not condition:
         ERRORS.append(msg)
@@ -13,9 +14,15 @@ def check(condition: bool, msg: str):
     else:
         print(f"[OK]   {msg}")
 
+
 def main() -> int:
     # 1. Prohibir GitHub Actions (.github/workflows) por política anti-billing $0.00
     check(not os.path.exists(".github/workflows"), "No existe .github/workflows/ (costo $0.00)")
+
+    # 1B. Verificar .gitignore ignora assets-raw/
+    with open(".gitignore", "r", encoding="utf-8") as f:
+        gitignore_txt = f.read()
+    check("assets-raw/" in gitignore_txt, ".gitignore excluye assets-raw/")
 
     # 2. Verificar package.json limpio de lucide
     with open("package.json", "r", encoding="utf-8") as f:
@@ -24,7 +31,7 @@ def main() -> int:
     check("lucide" not in deps, "lucide eliminado de package.json")
     check("qrcode" in pkg.get("devDependencies", {}), "qrcode presente en devDependencies")
 
-    # 3. Verificar dist/ completo y ausencia de obsoletos
+    # 3. Verificar dist/ completo, videos locales y ausencia de obsoletos
     required_files = [
         "dist/index.html",
         "dist/404.html",
@@ -45,12 +52,43 @@ def main() -> int:
         "dist/images/hero-stage-800.webp",
         "dist/images/hero-stage-800.jpg",
     ]
-    for ev in ["event-wedding", "event-quince", "event-patronal", "event-corporate", "diploma-congreso"]:
+    image_trios = [
+        "event-wedding",
+        "event-quince",
+        "event-patronal",
+        "event-corporate",
+        "diploma-congreso",
+        "banda-escenario",
+        "director-elenco",
+        "show-salon-luces",
+        "show-pista-llena",
+        "video-live-nido-de-amor",
+        "video-live-panuelito-cumbia",
+        "video-live-huayno-esos-tus-ojos",
+        "video-live-gala-salon-luces",
+        "video-live-balada-jesus-rojas",
+        "video-live-chupaca-cumbia",
+    ]
+    for ev in image_trios:
         for ext in ["avif", "webp", "jpg"]:
             required_files.append(f"dist/images/{ev}.{ext}")
 
     for path in required_files:
         check(os.path.isfile(path) and os.path.getsize(path) > 0, f"Existe {path}")
+
+    local_slugs = [
+        "live-nido-de-amor",
+        "live-panuelito-cumbia",
+        "live-huayno-esos-tus-ojos",
+        "live-gala-salon-luces",
+        "live-balada-jesus-rojas",
+        "live-chupaca-cumbia",
+    ]
+    for slug in local_slugs:
+        vpath = f"dist/videos/{slug}.mp4"
+        exists = os.path.isfile(vpath)
+        size = os.path.getsize(vpath) if exists else 0
+        check(exists and 0 < size < 20_000_000, f"Video {vpath} válido ({size / (1024 * 1024):.2f} MB < 20 MB)")
 
     og_size = os.path.getsize("dist/images/og-image.jpg") if os.path.isfile("dist/images/og-image.jpg") else 999999
     check(og_size < 300_000, f"og-image.jpg < 300 KB ({og_size} bytes, compatible con WhatsApp)")
@@ -93,6 +131,13 @@ def main() -> int:
     qr_imgs = re.findall(r'<img\b[^>]*qr-showrumbalatina\.svg[^>]*>', html, re.I)
     check(len(qr_imgs) == 1 and 'fetchpriority="low"' in qr_imgs[0], "Imagen modal QR tiene fetchpriority='low'")
 
+    director_imgs = re.findall(r'<img\b[^>]*director-elenco\.jpg[^>]*>', html, re.I)
+    check(len(director_imgs) == 1, f"Imagen director-elenco sin duplicación en HTML (encontradas: {len(director_imgs)})")
+
+    with open("dist/sitemap.xml", "r", encoding="utf-8") as smf:
+        sitemap_txt = smf.read()
+    check("2026-12-28" in sitemap_txt, "dist/sitemap.xml actualizado con lastmod 2026-12-28")
+
     with open("index.html", "r", encoding="utf-8") as sf:
         src_clean = re.sub(r'<!--.*?-->', '', sf.read(), flags=re.S)
         src_clean = re.sub(r'<script type="application/ld\+json">.*?</script>', '', src_clean, flags=re.S)
@@ -109,7 +154,7 @@ def main() -> int:
 
     dialogs = re.findall(r'<dialog\b[^>]*>', html, re.I)
     bad_dialogs = [d for d in dialogs if "role=" in d.lower() or "aria-modal" in d.lower()]
-    check(len(dialogs) == 3 and len(bad_dialogs) == 0, f"Modales <dialog> nativos ({len(dialogs)}/3) sin role='dialog' ni aria-modal redundantes")
+    check(len(dialogs) == 4 and len(bad_dialogs) == 0, f"Modales <dialog> nativos ({len(dialogs)}/4) sin role='dialog' ni aria-modal redundantes")
 
     # Verificar todos los bloques JSON-LD válidos y capturar FAQPage y MusicGroup
     ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
@@ -130,7 +175,7 @@ def main() -> int:
         except Exception as exc:
             check(False, f"JSON-LD bloque #{idx} inválido: {exc}")
 
-    # 6. Verificar CSS compilado contiene no-clip subtract
+    # 6. Verificar CSS compilado contiene no-clip subtract y scroll-margin-top
     css_files = [f for f in os.listdir("dist/assets") if f.endswith(".css")]
     check(len(css_files) == 1, "Exactamente 1 archivo CSS compilado")
     if css_files:
@@ -143,19 +188,46 @@ def main() -> int:
     with open("src/modules/dialogs.js", "r", encoding="utf-8") as f:
         dialogs_js = f.read()
     check("strict-origin-when-cross-origin" in dialogs_js, "dialogs.js aplica referrerpolicy='strict-origin-when-cross-origin' en iframes YouTube")
+    check(".pause()" in dialogs_js, "dialogs.js pausa el <video> local al cerrar modal")
+    check(".play()" in dialogs_js, "dialogs.js invoca .play() en gesto de clic para video local")
+
+    with open("src/main.js", "r", encoding="utf-8") as f:
+        main_js = f.read()
+    check("featuredContainer.hidden" in main_js, "main.js oculta featuredContainer al filtrar categorías")
 
     with open("src/modules/tabs.js", "r", encoding="utf-8") as f:
         tabs_js = f.read()
     check("t.tabIndex =" in tabs_js or "tab.tabIndex =" in tabs_js, "tabs.js inicializa roving tabIndex cuando falta focusGroup")
 
-    # 8. Verificar datos JSON válidos y paridad con dist/index.html
+    # 8. Verificar datos JSON válidos, orden de videos y eliminación de retirados
     for jf in ["src/data/videos.json", "src/data/repertoire.json", "src/data/services.json", "src/data/faq.json"]:
         with open(jf, "r", encoding="utf-8") as f:
             data = json.load(f)
         check(isinstance(data, list) and len(data) > 0, f"{jf} válido ({len(data)} items)")
 
+    with open("src/data/videos.json", "r", encoding="utf-8") as f:
+        videos_raw = f.read()
+    videos_data = json.loads(videos_raw)
+    check(len(videos_data) == 13, f"Exactamente 13 videos en videos.json (encontrados: {len(videos_data)})")
+    check(
+        all(v.get("source") == "local" and v.get("recent") is True for v in videos_data[:6]),
+        "Primeros 6 videos son locales recientes (orden recientes primero)",
+    )
+    check(
+        all(v.get("source") == "youtube" for v in videos_data[6:]),
+        "Últimos 7 videos son archivo YouTube",
+    )
+
     with open("src/data/repertoire.json", "r", encoding="utf-8") as f:
-        rep_data = json.load(f)
+        rep_raw = f.read()
+    rep_data = json.loads(rep_raw)
+
+    removed_terms = ["JWQlndChTpM", "cTT4IlXTg2E", "Mis 18 Años", "Y Va Pasando la Vida"]
+    for term in removed_terms:
+        check(term not in videos_raw, f"Eliminado '{term}' de src/data/videos.json")
+        check(term not in rep_raw, f"Eliminado '{term}' de src/data/repertoire.json")
+        check(term not in html_unescaped, f"Eliminado '{term}' de dist/index.html")
+
     for item in rep_data:
         check(item["title"] in html_unescaped, f"Paridad repertorio: '{item['title']}' presente en HTML")
 
@@ -171,6 +243,7 @@ def main() -> int:
 
     print("\nALL CHECKS PASSED")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

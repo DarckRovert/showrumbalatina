@@ -6,8 +6,46 @@ import { initQuoteForm } from './modules/quote-form.js';
 import { initShareActions } from './modules/share-qr.js';
 import { initAccordionAndMotion } from './modules/accordion-motion.js';
 
+function buildVideoThumbHtml(video, imgClasses) {
+  if (video.posterBase) {
+    return `
+      <picture class="block w-full h-full">
+        <source srcset="${video.posterBase}.avif" type="image/avif">
+        <source srcset="${video.posterBase}.webp" type="image/webp">
+        <img src="${video.posterBase}.jpg"
+             alt="${video.title}"
+             width="848" height="480"
+             loading="lazy"
+             decoding="async"
+             class="${imgClasses}">
+      </picture>`;
+  }
+
+  return `
+    <img src="${video.thumbnail}"
+         alt="${video.title}"
+         width="480" height="360"
+         loading="lazy"
+         decoding="async"
+         class="${imgClasses}">`;
+}
+
+function formatVideoMeta(video) {
+  if (video.source === 'local') {
+    return `${video.performer} • ${video.location || 'Huancayo'} • Reciente`;
+  }
+  return `${video.performer} • ${video.year}`;
+}
+
+function formatVideoFooter(video) {
+  if (video.source === 'local') {
+    return 'Grabación reciente en vivo';
+  }
+  return `${video.views} reproducciones verificadas`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Región única polite para anuncios de accesibilidad (errores, copias, compartidos)
+  // Región única polite para anuncios de accesibilidad (errores, copias, compartidos, filtros)
   const announcer = document.createElement('div');
   announcer.setAttribute('aria-live', 'polite');
   announcer.className = 'visually-hidden';
@@ -38,10 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Modales nativos <dialog> (Videoteca Lightbox + QR + Diploma)
+  // 3. Modales nativos <dialog> (Videoteca Lightbox + QR + Diploma + Galería Fotográfica)
   const { openVideoModal } = initDialogs();
 
-  // 4. Videoteca Oficial (9 videos de @BETOCANTARO4) con fachadas ligeras (0 KB iframe hasta clic)
+  // 4. Videoteca Oficial (6 grabaciones recientes locales + 7 videos de archivo YouTube @BETOCANTARO4)
   const featuredContainer = document.getElementById('featured-video-card');
   const videosGrid = document.getElementById('videos-grid');
   const videoFilters = Array.from(document.querySelectorAll('[data-video-cat]'));
@@ -49,47 +87,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuredVideo = videosData.find((v) => v.featured) || videosData[0];
 
   if (featuredContainer && featuredVideo) {
+    const featuredMeta =
+      featuredVideo.source === 'local'
+        ? `<span>${featuredVideo.performer}</span><span aria-hidden="true">•</span><span>${featuredVideo.location || 'Huancayo'}</span><span aria-hidden="true">•</span><span>Grabación Reciente</span>`
+        : `<span>${featuredVideo.performer}</span><span aria-hidden="true">•</span><span>${featuredVideo.year}</span><span aria-hidden="true">•</span><span>${featuredVideo.views} vistas</span>`;
+
     featuredContainer.innerHTML = `
       <button type="button"
               data-play-video="${featuredVideo.id}"
-              class="group relative block w-full text-left rounded-2xl overflow-hidden bg-slate-950 border border-gold-500/30 hover:border-gold-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400">
+              class="group editorial-frame relative block w-full text-left rounded-3xl overflow-hidden bg-slate-950 hover:border-gold-400 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
           <div class="lg:col-span-7 relative aspect-video bg-black overflow-hidden">
-            <img src="${featuredVideo.thumbnail}"
-                 alt="${featuredVideo.title}"
-                 width="480" height="360"
-                 loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-center justify-center">
-              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-400 text-black flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+            ${buildVideoThumbHtml(
+              featuredVideo,
+              'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+            )}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-center justify-center">
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-400 text-black flex items-center justify-center shadow-2xl shadow-gold-500/30 group-hover:scale-110 transition-transform">
                 <svg class="w-8 h-8 fill-current translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </span>
             </div>
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 border border-gold-400/50 text-gold-300 text-xs font-bold uppercase tracking-wider">
+            <span class="absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full bg-gold-400 text-black text-xs font-extrabold uppercase tracking-wider shadow-lg">
               ${featuredVideo.badge || 'Destacado'}
             </span>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/85 text-white text-xs font-mono font-semibold">
+            <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded-md bg-black/85 text-white text-xs font-mono font-semibold border border-white/10">
               ${featuredVideo.duration}
             </span>
           </div>
-          <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
+          <div class="lg:col-span-5 p-6 sm:p-9 space-y-4">
             <div class="flex flex-wrap items-center gap-2 text-xs text-gold-400 font-semibold uppercase tracking-wider">
-              <span>${featuredVideo.performer}</span>
-              <span aria-hidden="true">•</span>
-              <span>${featuredVideo.year}</span>
-              <span aria-hidden="true">•</span>
-              <span>${featuredVideo.views} vistas</span>
+              ${featuredMeta}
             </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white font-display leading-snug">
+            <h3 class="text-xl sm:text-3xl font-extrabold text-white font-display leading-snug">
               ${featuredVideo.title}
             </h3>
             <p class="text-slate-300 text-sm leading-relaxed">
               ${featuredVideo.description}
             </p>
             <div class="inline-flex items-center gap-2 text-gold-300 font-bold text-sm pt-2">
-              <span>Reproducir presentación oficial</span>
+              <span>Reproducir presentación en vivo</span>
               <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
               </svg>
@@ -102,25 +140,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderVideos(category = 'all') {
     if (!videosGrid) return;
+    if (featuredContainer) {
+      featuredContainer.hidden = category !== 'all';
+    }
     videosGrid.innerHTML = '';
 
-    const items = category === 'all'
-      ? videosData.filter((v) => !featuredVideo || v.id !== featuredVideo.id)
-      : videosData.filter((v) => v.category === category);
+    const items =
+      category === 'all'
+        ? videosData.filter((v) => !featuredVideo || v.id !== featuredVideo.id)
+        : videosData.filter((v) =>
+            Array.isArray(v.categories) ? v.categories.includes(category) : v.category === category
+          );
 
     items.forEach((video) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-play-video', video.id);
-      btn.className = 'reveal-item group glass-card rounded-2xl overflow-hidden text-left flex flex-col justify-between hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400';
+      const borderAccent = video.recent ? 'border-gold-500/35' : '';
+      btn.className = `reveal-item group glass-card rounded-2xl overflow-hidden text-left flex flex-col justify-between hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 ${borderAccent}`;
+
+      const badgeClass = video.recent
+        ? 'bg-gold-400/95 text-black font-extrabold'
+        : 'bg-black/80 border border-gold-500/40 text-gold-300 font-bold';
 
       btn.innerHTML = `
         <div class="relative aspect-video w-full bg-black overflow-hidden">
-          <img src="${video.thumbnail}"
-               alt="${video.title}"
-               width="480" height="360"
-               loading="lazy"
-               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          ${buildVideoThumbHtml(
+            video,
+            'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+          )}
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-center justify-center">
             <span class="w-12 h-12 rounded-full bg-gold-400/95 text-black flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
               <svg class="w-5 h-5 fill-current translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -130,21 +178,23 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           ${
             video.badge
-              ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-gold-500/40 text-gold-300 text-[11px] font-bold">${video.badge}</span>`
+              ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] ${badgeClass}">${video.badge}</span>`
               : ''
           }
-          <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-mono font-semibold">${video.duration}</span>
+          <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-mono font-semibold border border-white/10">${video.duration}</span>
         </div>
-        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2.5">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">${video.performer} • ${video.year}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">${formatVideoMeta(video)}</p>
             <h3 class="text-white font-bold text-sm sm:text-base mt-1 leading-snug group-hover:text-gold-300 transition-colors">${video.title}</h3>
           </div>
-          <p class="text-xs text-slate-400">${video.views} reproducciones verificadas</p>
+          <p class="text-xs ${video.recent ? 'text-emerald-300/90 font-medium' : 'text-slate-400'}">${formatVideoFooter(video)}</p>
         </div>
       `;
       videosGrid.appendChild(btn);
     });
+
+    return items.length;
   }
 
   renderVideos('all');
@@ -162,7 +212,9 @@ document.addEventListener('DOMContentLoaded', () => {
         b.classList.toggle('text-slate-300', !active);
         b.classList.toggle('border-slate-800', !active);
       });
-      renderVideos(cat);
+      const count = renderVideos(cat) || 0;
+      const label = btn.textContent?.trim() || cat;
+      announcer.textContent = `Mostrando ${count} ${count === 1 ? 'video' : 'videos'} en ${label}.`;
     });
   });
 
@@ -206,6 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
                    alt="${srv.imageAlt}"
                    width="800" height="600"
                    loading="lazy"
+                   decoding="async"
                    class="w-full h-full object-cover">
             </picture>
             <div class="absolute inset-0 bg-gradient-to-t from-[#12121c] via-[#12121c]/20 to-transparent"></div>
