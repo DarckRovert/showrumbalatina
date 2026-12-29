@@ -233,8 +233,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (srvGrid) {
     srvGrid.innerHTML = '';
     servicesData.forEach((srv) => {
+      const isFeatured = srv.id === 'matrimonios';
       const article = document.createElement('article');
-      article.className = 'reveal-item glass-card rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl';
+      article.className = `reveal-item ${isFeatured ? 'editorial-frame' : 'glass-card'} rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl`;
+
+      const badgeClasses = isFeatured
+        ? 'bg-gold-400 text-black font-extrabold shadow-lg'
+        : 'bg-black/75 border border-gold-500/40 text-gold-300 font-bold';
+
+      const ctaClasses = isFeatured
+        ? 'gold-gradient-btn w-full py-3.5 rounded-xl text-xs uppercase tracking-wider'
+        : 'w-full py-3.5 rounded-xl bg-slate-900 hover:bg-gold-500 hover:text-black border border-slate-700 hover:border-gold-500 text-xs font-bold text-slate-100 transition-colors uppercase tracking-wider';
 
       const featList = srv.features
         .map(
@@ -262,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
                    class="w-full h-full object-cover">
             </picture>
             <div class="absolute inset-0 bg-gradient-to-t from-[#12121c] via-[#12121c]/20 to-transparent"></div>
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-gold-500/40 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] uppercase tracking-wider ${badgeClasses}">
               ${srv.badge}
             </span>
           </div>
@@ -279,14 +288,38 @@ document.addEventListener('DOMContentLoaded', () => {
           </ul>
           <button type="button"
                   data-select-service="${srv.eventTypeValue}"
-                  class="w-full py-3 rounded-xl bg-slate-900 hover:bg-gold-500 hover:text-black border border-slate-700 hover:border-gold-500 text-xs font-bold text-slate-100 transition-colors uppercase tracking-wider">
-            Cotizar Este Paquete
+                  class="${ctaClasses}">
+            Consultar Disponibilidad →
           </button>
         </div>
       `;
       srvGrid.appendChild(article);
     });
   }
+
+  // 5B. Chips de ocasión rápida en cotizador
+  const quickQuoteChips = Array.from(document.querySelectorAll('[data-quick-quote]'));
+  const eventTypeSelect = document.getElementById('event-type');
+  const clientNameInput = document.getElementById('client-name');
+
+  quickQuoteChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const value = chip.getAttribute('data-quick-quote') || '';
+      if (eventTypeSelect && value) {
+        eventTypeSelect.value = value;
+        eventTypeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      quickQuoteChips.forEach((c) => {
+        const active = c === chip;
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        c.classList.toggle('bg-gold-500/20', active);
+        c.classList.toggle('border-gold-400', active);
+        c.classList.toggle('text-gold-200', active);
+      });
+      clientNameInput?.focus({ preventScroll: true });
+      announcer.textContent = `Ocasión seleccionada: ${value}.`;
+    });
+  });
 
   // 6. Inicializar Tabs, Cotizador, Compartir/QR y FAQ + Scroll Motion
   initRepertoireTabs();

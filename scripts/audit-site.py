@@ -62,6 +62,8 @@ def main() -> int:
         "director-elenco",
         "show-salon-luces",
         "show-pista-llena",
+        "video-live-forasterito-huayno",
+        "video-live-salsa-esta-distancia",
         "video-live-nido-de-amor",
         "video-live-panuelito-cumbia",
         "video-live-huayno-esos-tus-ojos",
@@ -77,6 +79,8 @@ def main() -> int:
         check(os.path.isfile(path) and os.path.getsize(path) > 0, f"Existe {path}")
 
     local_slugs = [
+        "live-forasterito-huayno",
+        "live-salsa-esta-distancia",
         "live-nido-de-amor",
         "live-panuelito-cumbia",
         "live-huayno-esos-tus-ojos",
@@ -136,7 +140,11 @@ def main() -> int:
 
     with open("dist/sitemap.xml", "r", encoding="utf-8") as smf:
         sitemap_txt = smf.read()
-    check("2026-12-28" in sitemap_txt, "dist/sitemap.xml actualizado con lastmod 2026-12-28")
+    check("2026-12-29" in sitemap_txt, "dist/sitemap.xml actualizado con lastmod 2026-12-29")
+
+    check('id="garantia"' in html, "Sección #garantia de conversión presente en dist/index.html")
+    check('id="scroll-progress"' in html, "Indicador #scroll-progress presente en dist/index.html")
+    check("mobile-cta-bar" in html, "Barra sticky móvil mobile-cta-bar presente en dist/index.html")
 
     with open("index.html", "r", encoding="utf-8") as sf:
         src_clean = re.sub(r'<!--.*?-->', '', sf.read(), flags=re.S)
@@ -208,13 +216,13 @@ def main() -> int:
     with open("src/data/videos.json", "r", encoding="utf-8") as f:
         videos_raw = f.read()
     videos_data = json.loads(videos_raw)
-    check(len(videos_data) == 13, f"Exactamente 13 videos en videos.json (encontrados: {len(videos_data)})")
+    check(len(videos_data) == 15, f"Exactamente 15 videos en videos.json (encontrados: {len(videos_data)})")
     check(
-        all(v.get("source") == "local" and v.get("recent") is True for v in videos_data[:6]),
-        "Primeros 6 videos son locales recientes (orden recientes primero)",
+        all(v.get("source") == "local" and v.get("recent") is True for v in videos_data[:8]),
+        "Primeros 8 videos son locales recientes (orden recientes primero)",
     )
     check(
-        all(v.get("source") == "youtube" for v in videos_data[6:]),
+        all(v.get("source") == "youtube" for v in videos_data[8:]),
         "Últimos 7 videos son archivo YouTube",
     )
 

@@ -13,6 +13,8 @@ OUT_VID_DIR.mkdir(parents=True, exist_ok=True)
 
 # 6 unique recent videos (6.22.34 PM.mp4 is a cropped duplicate of 7.56.17 PM.mp4, kept in assets-raw/)
 VIDEOS = [
+    ("WhatsApp Video 2026-12-28 at 10.31.53 PM.mp4", "live-forasterito-huayno", "00:00:09"),
+    ("WhatsApp Video 2026-12-28 at 10.32.19 PM.mp4", "live-salsa-esta-distancia", "00:00:12"),
     ("WhatsApp Video 2026-12-28 at 7.56.17 PM.mp4", "live-nido-de-amor", "00:00:35"),
     ("WhatsApp Video 2026-12-28 at 7.56.43 PM.mp4", "live-panuelito-cumbia", "00:00:22"),
     ("WhatsApp Video 2026-12-28 at 7.54.57 PM.mp4", "live-huayno-esos-tus-ojos", "00:00:20"),

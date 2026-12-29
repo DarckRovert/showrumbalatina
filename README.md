@@ -1,4 +1,4 @@
-# Show Rumba Latina — Sitio Web Oficial (v3.0)
+# Show Rumba Latina — Sitio Web Oficial (v4.0)
 
 Portal web de alto alcance, conversión y difusión audiovisual para la agrupación musical **Show Rumba Latina** (Huancayo, Perú), bajo la dirección de **Jesús Alberto Rojas Ochoa**.
 
@@ -21,16 +21,18 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 
 ---
 
-## 🚀 Arquitectura v3.0 & Estándares Web Modernos ($0.00 Permanente)
-* **Hero Editorial Split & Galería Real:** Fotografía real de la orquesta completa (`banda-escenario`) en el Hero con botón de reproducción rápida en 1 clic, retrato real del director y vocalistas (`director-elenco`) en `#nosotros`, y galería clicable de **3 fotografías oficiales distintas** (`banda-escenario`, `show-salon-luces`, `show-pista-llena`) en `AVIF / WebP / JPG` con visor `<dialog id="photo-modal" closedby="any">`.
-* **Videoteca Mixta (13 Videos, recientes primero):** 6 grabaciones recientes en vivo optimizadas en `public/videos/*.mp4` (`848×480`, H.264 `+faststart`, AAC `112k`, **`46.88 MB` total**, con posters `AVIF/WebP/JPG`) + 7 videos históricos de `@BETOCANTARO4` (`2018 → 2011`). Los temas *Mis 18 Años* y *Y Va Pasando la Vida* fueron retirados del sitio y datos.
-  * Al filtrar (`Recientes (6)`, `Show Completo`, `Voces Invitadas`, `Jesús Rojas & Boleros`), la tarjeta destacada se oculta automáticamente para evitar duplicados.
+## 🚀 Arquitectura v4.0 & Estándares Web Modernos ($0.00 Permanente)
+* **Conversión & Confianza Orientada a Contratos:** Hero magnético (*Agenda Abierta 2026*, CTAs directos `Consultar Mi Fecha Ahora` + `WhatsApp Directo` + 3 micro-garantías), paquete destacado `Matrimonios y Bodas de Gala`, nueva sección **`#garantia`** (*¿Por Qué Elegirnos?*, *Reserva en 3 Pasos* y banner CTA), chips rápidos de ocasión en el cotizador, **barra sticky móvil** (`Llamar` + `Cotizar por WhatsApp`) y botón flotante escritorio con etiqueta visible.
+* **Indicador de Progreso de Scroll:** Barra `#scroll-progress` dorada impulsada por `animation-timeline: scroll(root block)` (solo compositor, respetando `prefers-reduced-motion`).
+* **Hero Editorial Split & Galería Real:** Fotografía real de la orquesta completa (`banda-escenario`) en el Hero con reproducción rápida del estreno *Forasterito*, retrato real del director y vocalistas (`director-elenco`) en `#nosotros`, y galería clicable de **3 fotografías oficiales distintas** (`banda-escenario`, `show-salon-luces`, `show-pista-llena`) en `AVIF / WebP / JPG` con visor `<dialog id="photo-modal" closedby="any">`.
+* **Videoteca Mixta (15 Videos, recientes primero):** 8 grabaciones recientes en vivo optimizadas en `public/videos/*.mp4` (`848×480`, H.264 `+faststart`, AAC `112k`, **`57.87 MB` total**, con posters `AVIF/WebP/JPG`) + 7 videos históricos de `@BETOCANTARO4` (`2018 → 2011`). Estrenos recientes: *Forasterito* (huayno, voz principal) y *Esta Distancia* (salsa al aire libre). Los temas *Mis 18 Años* y *Y Va Pasando la Vida* fueron retirados del sitio y datos.
+  * Al filtrar (`Recientes (8)`, `Show Completo`, `Voces Invitadas`, `Jesús Rojas & Boleros`), la tarjeta destacada se oculta automáticamente para evitar duplicados.
   * El modal `<dialog id="video-modal" closedby="any">` reproduce videos locales con `<video controls playsinline preload="metadata">` (iniciando `.play()` dentro del gesto de clic para compatibilidad iOS/Safari y ejecutando `.pause()` + `load()` al cerrar) e incrusta YouTube vía `youtube-nocookie.com` con `referrerpolicy="strict-origin-when-cross-origin"`.
-* **Originales protegidos (`assets-raw/`):** Los 9 archivos crudos recibidos (incluyendo el duplicado recortado `6.22.34 PM.mp4`, archivado sin publicar) residen en `assets-raw/`, excluido en `.gitignore` para no inflar el historial Git.
+* **Originales protegidos (`assets-raw/`):** Los 11 archivos crudos recibidos (incluyendo el duplicado recortado `6.22.34 PM.mp4`, archivado sin publicar) residen en `assets-raw/`, excluido en `.gitignore` para no inflar el historial Git.
 * **4 Modales `<dialog>` nativos:** Reproductor de video (`#video-modal`), Código QR (`#qr-modal`), Diploma del Congreso (`#diploma-modal`) y Visor Fotográfico (`#photo-modal`), todos con `closedby="any"` y fallback de light dismiss para Safari.
 * **Repertorio Accesible (`tabs`):** Pestañas en una sola fila con `focusgroup="tablist nomemory"`, bordes difuminados por scroll, paneles `hidden="until-found"` con `beforematch` y fallback de teclado para Safari/Firefox.
 * **Cotizador Inteligente & Kit Viral:** Fecha mínima en zona horaria `America/Lima`, formato `es-PE`, validación `:user-invalid` sincronizada con `aria-invalid`, descarga de contacto `.vcf` (vCard), botón Web Share y Código QR SVG/PNG imprimible (`errorCorrectionLevel: 'H'`).
-* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (`99 KB`, < 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml` (`lastmod: 2026-12-28`), `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
+* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (`99 KB`, < 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml` (`lastmod: 2026-12-29`), `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
 * **Soberanía Anti-Billing ($0.00):** Sin `.github/workflows/`; compilación local en CPU y despliegue directo por CLI (`gh-pages`).
 
 ---
@@ -42,12 +44,12 @@ showrumbalatina.github.io/
 ├── package.json                # Scripts Vite + gh-pages (org -> main, origin -> gh-pages)
 ├── tailwind.config.js          # Paleta obsidian/gold y fuentes Outfit / Playfair Display
 ├── vite.config.js              # base: './' para compatibilidad universal en GitHub Pages
-├── assets-raw/                 # (gitignored) 9 archivos originales de WhatsApp
+├── assets-raw/                 # (gitignored) 11 archivos originales de WhatsApp
 ├── public/
 │   ├── 404.html, robots.txt, sitemap.xml, manifest.webmanifest
 │   ├── favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png
 │   ├── images/                 # Fotos reales, posters video-live-*, diploma, ambientación, OG, QR
-│   └── videos/                 # 6 MP4 H.264 +faststart AAC 112k (46.88 MB total)
+│   └── videos/                 # 8 MP4 H.264 +faststart AAC 112k (57.87 MB total)
 ├── scripts/
 │   ├── process-media.py        # Pipeline ffmpeg reproducible para videos + fotos/posters AVIF/WebP/JPG
 │   ├── audit-site.py           # Auditoría integral local sobre dist/, JSON, SEO, a11y y regresiones
@@ -57,7 +59,7 @@ showrumbalatina.github.io/
 └── src/
     ├── main.js                 # Inicialización, videoteca dual, filtros sin duplicados y servicios
     ├── style.css               # Estilos editoriales, glass-card, editorial-frame, scroll motion y tabs
-    ├── data/                   # videos.json (13), repertoire.json (5), services.json (4), faq.json (6)
+    ├── data/                   # videos.json (15), repertoire.json (5), services.json (4), faq.json (6)
     └── modules/                # dialogs.js, tabs.js, quote-form.js, share-qr.js, accordion-motion.js
 ```
 
@@ -93,4 +95,4 @@ npm run deploy:all
 ---
 
 ## 📸 Créditos Fotográficos
-Las fotografías reales en escenario, los 6 videos recientes y el Diploma del Congreso de la República pertenecen a **Show Rumba Latina**. Las fotografías atmosféricas complementarias provienen de **Wikimedia Commons** bajo licencias abiertas (`CC0`, `CC BY 2.0`, `CC BY 4.0`, `CC BY-SA 4.0`). Consulta el detalle en [public/images/README.md](public/images/README.md).
+Las fotografías reales en escenario, los 8 videos recientes y el Diploma del Congreso de la República pertenecen a **Show Rumba Latina**. Las fotografías atmosféricas complementarias provienen de **Wikimedia Commons** bajo licencias abiertas (`CC0`, `CC BY 2.0`, `CC BY 4.0`, `CC BY-SA 4.0`). Consulta el detalle en [public/images/README.md](public/images/README.md).
