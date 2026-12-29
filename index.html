@@ -167,8 +167,8 @@
   }
   </script>
 
-  <script type="module" crossorigin src="./assets/index-9g2UhkjQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dm9PhWaK.css">
+  <script type="module" crossorigin src="./assets/index-B0cjoKU0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9BDTiFl.css">
 </head>
 <body class="bg-[#0a0a0f] text-slate-100 min-h-screen selection:bg-gold-500 selection:text-black">
 
@@ -190,16 +190,16 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-slate-300" aria-label="Navegación principal">
-        <a href="#inicio" class="hover:text-gold-400 transition-colors">Inicio</a>
-        <a href="#envivo" class="hover:text-gold-400 transition-colors">En Vivo</a>
-        <a href="#repertorio" class="hover:text-gold-400 transition-colors">Repertorio</a>
-        <a href="#servicios" class="hover:text-gold-400 transition-colors">Servicios</a>
-        <a href="#nosotros" class="hover:text-gold-400 transition-colors">Nosotros</a>
-        <a href="#reconocimiento" class="hover:text-gold-400 transition-colors">Reconocimiento</a>
-        <a href="#cobertura" class="hover:text-gold-400 transition-colors">Cobertura</a>
-        <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
-        <a href="#cotizar" class="hover:text-gold-400 transition-colors">Cotizar</a>
+      <nav class="scrollspy-nav hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-slate-300" aria-label="Navegación principal">
+        <a href="#inicio" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Inicio</a>
+        <a href="#envivo" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">En Vivo</a>
+        <a href="#repertorio" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Repertorio</a>
+        <a href="#servicios" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Servicios</a>
+        <a href="#nosotros" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Nosotros</a>
+        <a href="#reconocimiento" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Reconocimiento</a>
+        <a href="#cobertura" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Cobertura</a>
+        <a href="#faq" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">FAQ</a>
+        <a href="#cotizar" class="border-b-2 border-transparent py-1 hover:text-gold-400 transition-colors">Cotizar</a>
       </nav>
 
       <div class="hidden sm:flex items-center gap-2.5">
@@ -236,7 +236,7 @@
     </div>
 
     <!-- Menú Móvil -->
-    <nav id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-slate-800 px-6 py-6 flex flex-col gap-3.5 text-base font-medium" aria-label="Navegación móvil">
+    <nav id="mobile-menu" class="scrollspy-nav hidden lg:hidden glass-nav border-t border-slate-800 px-6 py-6 flex flex-col gap-3.5 text-base font-medium" aria-label="Navegación móvil">
       <a href="#inicio" class="mobile-nav-link text-slate-200 hover:text-gold-400 py-1">Inicio</a>
       <a href="#envivo" class="mobile-nav-link text-slate-200 hover:text-gold-400 py-1">Videoteca en Vivo (15)</a>
       <a href="#repertorio" class="mobile-nav-link text-slate-200 hover:text-gold-400 py-1">Repertorio Variado</a>
@@ -263,7 +263,7 @@
 
   <main id="main-content">
     <!-- 1. Hero Cinematográfico de Gala -->
-    <section id="inicio" class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+    <section id="inicio" tabindex="-1" class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
       <!-- Fondo fotográfico editorial LCP optimizado (fetchpriority=high, sin loading=lazy) -->
       <div class="absolute inset-0 z-0 pointer-events-none select-none">
         <picture>
@@ -428,7 +428,7 @@
     </section>
 
     <!-- 2. Videoteca Oficial en Vivo (8 grabaciones recientes + 7 archivo YouTube @BETOCANTARO4) -->
-    <section id="envivo" class="py-20 bg-brand-surface/70 border-y border-slate-800/60">
+    <section id="envivo" tabindex="-1" class="py-20 bg-brand-surface/70 border-y border-slate-800/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl">
@@ -500,7 +500,7 @@
     </section>
 
     <!-- 3. Repertorio Interactivo (Patrón Moderno de Tabs con focusgroup + until-found) -->
-    <section id="repertorio" class="py-24">
+    <section id="repertorio" tabindex="-1" class="deferred-section py-24">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">5 Géneros Verificados</span>
@@ -660,7 +660,7 @@
     </section>
 
     <!-- 4. Servicios & Tipos de Eventos -->
-    <section id="servicios" class="py-24 bg-brand-surface/50 border-t border-slate-800/50">
+    <section id="servicios" tabindex="-1" class="deferred-section py-24 bg-brand-surface/50 border-t border-slate-800/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">Paquetes a Medida</span>
@@ -677,7 +677,7 @@
     </section>
 
     <!-- 4B. Garantía, Propuesta de Valor & Cómo Reservar (Conversión v4.0) -->
-    <section id="garantia" class="py-24 border-t border-gold-500/15 bg-gradient-to-b from-[#0c0c14] via-[#100e18] to-[#0a0a0f]">
+    <section id="garantia" tabindex="-1" class="deferred-section py-24 border-t border-gold-500/15 bg-gradient-to-b from-[#0c0c14] via-[#100e18] to-[#0a0a0f]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div class="text-center max-w-3xl mx-auto">
           <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">Tranquilidad Total Para Tu Celebración</span>
@@ -804,7 +804,7 @@
     </section>
 
     <!-- 5. Sobre Nosotros / Dirección de Jesús Alberto Rojas Ochoa -->
-    <section id="nosotros" class="py-24">
+    <section id="nosotros" tabindex="-1" class="deferred-section py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal-item glass-card rounded-3xl p-8 sm:p-12 lg:p-14 border border-gold-500/20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1026,7 +1026,7 @@
     </section>
 
     <!-- 5B. Reconocimiento Institucional del Congreso de la República (2026) -->
-    <section id="reconocimiento" class="py-24 bg-gradient-to-b from-[#0e0e18] via-[#131019] to-[#0a0a0f] border-y border-gold-500/20">
+    <section id="reconocimiento" tabindex="-1" class="deferred-section py-24 bg-gradient-to-b from-[#0e0e18] via-[#131019] to-[#0a0a0f] border-y border-gold-500/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal-item glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-gold-500/30">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -1104,7 +1104,7 @@
     </section>
 
     <!-- 6. Cobertura Regional -->
-    <section id="cobertura" class="py-20 bg-brand-surface/50 border-y border-slate-800/50">
+    <section id="cobertura" tabindex="-1" class="deferred-section py-20 bg-brand-surface/50 border-y border-slate-800/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">Despliegue Logístico</span>
@@ -1139,7 +1139,7 @@
     </section>
 
     <!-- 7. Preguntas Frecuentes (Acordeón Nativo <details>) -->
-    <section id="faq" class="accordion py-24" aria-labelledby="faq-heading">
+    <section id="faq" tabindex="-1" class="deferred-section accordion py-24" aria-labelledby="faq-heading">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" id="faq-accordion">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -1204,7 +1204,7 @@
     </section>
 
     <!-- 8. Cotizador Inteligente v2 (WhatsApp + Copiar + vCard + QR) -->
-    <section id="cotizar" class="py-24 bg-brand-surface/70 border-t border-slate-800">
+    <section id="cotizar" tabindex="-1" class="deferred-section py-24 bg-brand-surface/70 border-t border-slate-800">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">Cotización Directa y Sin Compromiso</span>
