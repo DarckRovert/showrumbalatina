@@ -310,10 +310,26 @@ document.addEventListener('DOMContentLoaded', () => {
     srvGrid.replaceChildren(...serviceCards);
   }
 
-  // 5B. Chips de ocasión rápida en cotizador
+  // 5B. Chips de ocasión rápida en cotizador (sincronizados bidireccionalmente con #event-type)
   const quickQuoteChips = Array.from(document.querySelectorAll('[data-quick-quote]'));
   const eventTypeSelect = document.getElementById('event-type');
   const clientNameInput = document.getElementById('client-name');
+
+  const syncQuickQuoteChips = () => {
+    const current = eventTypeSelect?.value || '';
+    quickQuoteChips.forEach((c) => {
+      const active = c.getAttribute('data-quick-quote') === current;
+      c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      c.classList.toggle('bg-gold-500/20', active);
+      c.classList.toggle('border-gold-400', active);
+      c.classList.toggle('text-gold-200', active);
+    });
+  };
+
+  if (eventTypeSelect && quickQuoteChips.length) {
+    eventTypeSelect.addEventListener('change', syncQuickQuoteChips);
+    syncQuickQuoteChips();
+  }
 
   quickQuoteChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -322,13 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
         eventTypeSelect.value = value;
         eventTypeSelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      quickQuoteChips.forEach((c) => {
-        const active = c === chip;
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-        c.classList.toggle('bg-gold-500/20', active);
-        c.classList.toggle('border-gold-400', active);
-        c.classList.toggle('text-gold-200', active);
-      });
       clientNameInput?.focus({ preventScroll: true });
       announcer.textContent = `Ocasión seleccionada: ${value}.`;
     });

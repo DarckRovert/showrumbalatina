@@ -295,6 +295,7 @@ export function initQuoteForm(announcer) {
     const serviceVal = btn.getAttribute('data-select-service');
     if (eventType && serviceVal) {
       eventType.value = serviceVal;
+      eventType.dispatchEvent(new Event('change', { bubbles: true }));
       updatePreview();
     }
     document.getElementById('cotizar')?.scrollIntoView({ behavior: 'smooth' });

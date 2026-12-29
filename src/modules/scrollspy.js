@@ -26,6 +26,7 @@ export function initScrollspy() {
 
   const setActive = (id) => {
     navContainers.forEach((nav) => {
+      if (!nav.querySelector(`a[href="#${id}"]`)) return;
       nav.querySelectorAll('a[href^="#"]').forEach((link) => {
         const isActive = link.getAttribute('href') === `#${id}`;
         link.classList.toggle('target-current', isActive);
