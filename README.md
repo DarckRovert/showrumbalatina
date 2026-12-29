@@ -1,4 +1,4 @@
-# Show Rumba Latina — Sitio Web Oficial (v4.1)
+# Show Rumba Latina — Sitio Web Oficial (v4.1.1)
 
 Portal web de alto alcance, conversión y difusión audiovisual para la agrupación musical **Show Rumba Latina** (Huancayo, Perú), bajo la dirección de **Jesús Alberto Rojas Ochoa**.
 
@@ -21,13 +21,13 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 
 ---
 
-## 🚀 Arquitectura v4.1 & Estándares Web Modernos ($0.00 Permanente)
+## 🚀 Arquitectura v4.1.1 & Estándares Web Modernos ($0.00 Permanente)
 * **Estándares Modern Web Guidance (`legacy-scan`: 0 hallazgos):**
   * **DOM seguro (`replaceChildren()`):** Cero `.innerHTML = ''` en `src/` (compatible con Trusted Types).
   * **View Transitions en Videoteca:** `document.startViewTransition` con `view-transition-class: video-card` al filtrar categorías (respetando `prefers-reduced-motion`).
   * **Renderizado diferido (`content-visibility: auto`):** Aplicado a secciones bajo el pliegue (`.deferred-section` con `contain-intrinsic-size: auto none auto 720px`), excluyendo `#inicio` y `#envivo`.
-  * **Scrollspy nativo (`scroll-target-group: auto`):** Menú principal y móvil sincronizan `:target-current` + `aria-current` con fallback `IntersectionObserver` (`src/modules/scrollspy.js`).
-* **Conversión & Confianza Orientada a Contratos:** Hero magnético (*Agenda Abierta 2026*, CTAs directos `Consultar Mi Fecha Ahora` + `WhatsApp Directo` + 3 micro-garantías), paquete destacado `Matrimonios y Bodas de Gala`, nueva sección **`#garantia`** (*¿Por Qué Elegirnos?*, *Reserva en 3 Pasos* y banner CTA), chips rápidos de ocasión en el cotizador, **barra sticky móvil** (`Llamar` + `Cotizar por WhatsApp`) y botón flotante escritorio con etiqueta visible.
+  * **Scrollspy nativo (`scroll-target-group: auto`):** Menú principal y móvil sincronizan `:target-current` + `aria-current` con fallback `IntersectionObserver` aislado por contenedor `<nav>` (`src/modules/scrollspy.js`).
+* **Conversión & Confianza Orientada a Contratos:** Hero magnético (*Agenda Abierta 2026*, CTAs directos `Consultar Mi Fecha Ahora` + `WhatsApp Directo` + 3 micro-garantías), paquete destacado `Matrimonios y Bodas de Gala`, nueva sección **`#garantia`** (*¿Por Qué Elegirnos?*, *Reserva en 3 Pasos* y banner CTA), chips rápidos de ocasión sincronizados bidireccionalmente con `#event-type` y tarjetas de servicios, **barra sticky móvil** (`Llamar` + `Cotizar por WhatsApp`) y botón flotante escritorio con etiqueta visible.
 * **Indicador de Progreso de Scroll:** Barra `#scroll-progress` dorada impulsada por `animation-timeline: scroll(root block)` (solo compositor, respetando `prefers-reduced-motion`).
 * **Hero Editorial Split & Galería Real:** Fotografía real de la orquesta completa (`banda-escenario`) en el Hero con reproducción rápida del estreno *Forasterito*, retrato real del director y vocalistas (`director-elenco`) en `#nosotros`, y galería clicable de **3 fotografías oficiales distintas** (`banda-escenario`, `show-salon-luces`, `show-pista-llena`) en `AVIF / WebP / JPG` con visor `<dialog id="photo-modal" closedby="any">`.
 * **Videoteca Mixta (15 Videos, recientes primero):** 8 grabaciones recientes en vivo optimizadas en `public/videos/*.mp4` (`848×480`, H.264 `+faststart`, AAC `112k`, **`57.87 MB` total**, con posters `AVIF/WebP/JPG`) + 7 videos históricos de `@BETOCANTARO4` (`2018 → 2011`). Estrenos recientes: *Forasterito* (huayno, voz principal) y *Esta Distancia* (salsa al aire libre). Los temas *Mis 18 Años* y *Y Va Pasando la Vida* fueron retirados del sitio y datos.
@@ -87,6 +87,10 @@ npm run generate:qr
 # Compilar y ejecutar auditoría automatizada local
 npm run build; python -B scripts/audit-site.py
 
+# Verificar 0 patrones legados con Modern Web Guidance
+npx.cmd -y modern-web-guidance@latest legacy-scan src --json
+npx.cmd -y modern-web-guidance@latest legacy-scan index.html --json
+
 # Vista previa local del build de producción
 npm run preview
 
@@ -96,6 +100,15 @@ npm run deploy
 # Desplegar en ambos repositorios (org/main + respaldo origin/gh-pages)
 npm run deploy:all
 ```
+
+---
+
+## 📜 Historial de Versiones
+* **`v4.1.1` (`a56629c`):** Chips rápidos de ocasión sincronizados bidireccionalmente con `#event-type` y tarjetas de servicios; fallback `scrollspy` aislado por `<nav>` y cabecera de imágenes unificada.
+* **`v4.1` (`3ff6022`):** `replaceChildren()` (0 hallazgos `legacy-scan`), View Transitions en filtros de videoteca, `content-visibility: auto` bajo el pliegue y Scrollspy nativo (`scroll-target-group`).
+* **`v4.0` (`fa2d28b`):** Nuevos videos *Forasterito* (estreno destacado) y *Esta Distancia* (salsa al aire libre) — 15 videos totales (`57.87 MB`), sección `#garantia` (*Reserva en 3 Pasos*), Hero comercial y barra sticky móvil.
+* **`v3.0` (`2a4f90f`):** Integración de 6 videos recientes, fotos reales (`banda-escenario`, `director-elenco`, `show-salon-luces`, `show-pista-llena`), galería lightbox `<dialog id="photo-modal">`, filtro sin duplicados y retiro de *Mis 18 Años* / *Y Va Pasando la Vida*.
+* **`v2.2.1` (`1a94e64`):** Diploma del Congreso de la República (2026), `scroll-margin-top`, HTML5 `&amp;`, `fetchpriority="low"` en modal QR y metadatos SEO.
 
 ---
 
