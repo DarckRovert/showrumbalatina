@@ -145,6 +145,8 @@ def main() -> int:
     check('id="garantia"' in html, "Sección #garantia de conversión presente en dist/index.html")
     check('id="scroll-progress"' in html, "Indicador #scroll-progress presente en dist/index.html")
     check("mobile-cta-bar" in html, "Barra sticky móvil mobile-cta-bar presente en dist/index.html")
+    check("scrollspy-nav" in html, "Clase scrollspy-nav presente en dist/index.html")
+    check("deferred-section" in html, "Clase deferred-section presente en dist/index.html")
 
     with open("index.html", "r", encoding="utf-8") as sf:
         src_clean = re.sub(r'<!--.*?-->', '', sf.read(), flags=re.S)
@@ -191,6 +193,8 @@ def main() -> int:
             css_txt = cf.read()
         check("no-clip subtract" in css_txt, "CSS compilado conserva mask ... no-clip subtract")
         check("scroll-margin-top:5rem" in css_txt or "scroll-margin-top: 5rem" in css_txt, "CSS compilado define scroll-margin-top para header fijo")
+        check("scroll-target-group" in css_txt, "CSS compilado define scroll-target-group (scrollspy)")
+        check("content-visibility:auto" in css_txt or "content-visibility: auto" in css_txt, "CSS compilado define content-visibility: auto")
 
     # 7. Verificar modules JS
     with open("src/modules/dialogs.js", "r", encoding="utf-8") as f:
@@ -198,10 +202,15 @@ def main() -> int:
     check("strict-origin-when-cross-origin" in dialogs_js, "dialogs.js aplica referrerpolicy='strict-origin-when-cross-origin' en iframes YouTube")
     check(".pause()" in dialogs_js, "dialogs.js pausa el <video> local al cerrar modal")
     check(".play()" in dialogs_js, "dialogs.js invoca .play() en gesto de clic para video local")
+    check(".replaceChildren(" in dialogs_js, "dialogs.js usa .replaceChildren() sin innerHTML vacío")
+    check(".innerHTML = ''" not in dialogs_js and '.innerHTML = ""' not in dialogs_js, "dialogs.js libre de innerHTML = ''")
 
     with open("src/main.js", "r", encoding="utf-8") as f:
         main_js = f.read()
     check("featuredContainer.hidden" in main_js, "main.js oculta featuredContainer al filtrar categorías")
+    check(".replaceChildren(" in main_js, "main.js usa .replaceChildren() sin innerHTML vacío")
+    check(".innerHTML = ''" not in main_js and '.innerHTML = ""' not in main_js, "main.js libre de innerHTML = ''")
+    check("startViewTransition" in main_js, "main.js usa startViewTransition para filtros de videoteca")
 
     with open("src/modules/tabs.js", "r", encoding="utf-8") as f:
         tabs_js = f.read()

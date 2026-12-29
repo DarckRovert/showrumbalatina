@@ -1,4 +1,4 @@
-# Show Rumba Latina — Sitio Web Oficial (v4.0)
+# Show Rumba Latina — Sitio Web Oficial (v4.1)
 
 Portal web de alto alcance, conversión y difusión audiovisual para la agrupación musical **Show Rumba Latina** (Huancayo, Perú), bajo la dirección de **Jesús Alberto Rojas Ochoa**.
 
@@ -21,7 +21,12 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 
 ---
 
-## 🚀 Arquitectura v4.0 & Estándares Web Modernos ($0.00 Permanente)
+## 🚀 Arquitectura v4.1 & Estándares Web Modernos ($0.00 Permanente)
+* **Estándares Modern Web Guidance (`legacy-scan`: 0 hallazgos):**
+  * **DOM seguro (`replaceChildren()`):** Cero `.innerHTML = ''` en `src/` (compatible con Trusted Types).
+  * **View Transitions en Videoteca:** `document.startViewTransition` con `view-transition-class: video-card` al filtrar categorías (respetando `prefers-reduced-motion`).
+  * **Renderizado diferido (`content-visibility: auto`):** Aplicado a secciones bajo el pliegue (`.deferred-section` con `contain-intrinsic-size: auto none auto 720px`), excluyendo `#inicio` y `#envivo`.
+  * **Scrollspy nativo (`scroll-target-group: auto`):** Menú principal y móvil sincronizan `:target-current` + `aria-current` con fallback `IntersectionObserver` (`src/modules/scrollspy.js`).
 * **Conversión & Confianza Orientada a Contratos:** Hero magnético (*Agenda Abierta 2026*, CTAs directos `Consultar Mi Fecha Ahora` + `WhatsApp Directo` + 3 micro-garantías), paquete destacado `Matrimonios y Bodas de Gala`, nueva sección **`#garantia`** (*¿Por Qué Elegirnos?*, *Reserva en 3 Pasos* y banner CTA), chips rápidos de ocasión en el cotizador, **barra sticky móvil** (`Llamar` + `Cotizar por WhatsApp`) y botón flotante escritorio con etiqueta visible.
 * **Indicador de Progreso de Scroll:** Barra `#scroll-progress` dorada impulsada por `animation-timeline: scroll(root block)` (solo compositor, respetando `prefers-reduced-motion`).
 * **Hero Editorial Split & Galería Real:** Fotografía real de la orquesta completa (`banda-escenario`) en el Hero con reproducción rápida del estreno *Forasterito*, retrato real del director y vocalistas (`director-elenco`) en `#nosotros`, y galería clicable de **3 fotografías oficiales distintas** (`banda-escenario`, `show-salon-luces`, `show-pista-llena`) en `AVIF / WebP / JPG` con visor `<dialog id="photo-modal" closedby="any">`.
@@ -60,7 +65,7 @@ showrumbalatina.github.io/
     ├── main.js                 # Inicialización, videoteca dual, filtros sin duplicados y servicios
     ├── style.css               # Estilos editoriales, glass-card, editorial-frame, scroll motion y tabs
     ├── data/                   # videos.json (15), repertoire.json (5), services.json (4), faq.json (6)
-    └── modules/                # dialogs.js, tabs.js, quote-form.js, share-qr.js, accordion-motion.js
+    └── modules/                # dialogs.js, tabs.js, quote-form.js, share-qr.js, accordion-motion.js, scrollspy.js
 ```
 
 ---

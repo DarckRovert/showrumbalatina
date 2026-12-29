@@ -261,6 +261,86 @@ body {
   box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.9);
 }
 
+/* ==========================================================================
+   View Transitions para filtrado de Videoteca (group-element-transitions)
+   ========================================================================== */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+#featured-video-card {
+  view-transition-name: featured-video-card;
+  view-transition-class: video-card;
+}
+
+.video-card-item {
+  view-transition-class: video-card;
+}
+
+::view-transition-group(.video-card) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes card-vt-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes card-vt-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+::view-transition-new(.video-card):only-child {
+  animation: card-vt-in 0.26s ease-out both;
+}
+
+::view-transition-old(.video-card):only-child {
+  animation: card-vt-out 0.2s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Renderizado diferido bajo el pliegue (defer-rendering-heavy-content)
+   ========================================================================== */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 720px;
+}
+
+/* ==========================================================================
+   Scrollspy nativo con fallback IntersectionObserver
+   ========================================================================== */
+.scrollspy-nav {
+  scroll-target-group: auto;
+}
+
+.scrollspy-nav a:is(:target-current, .target-current) {
+  color: #fed542;
+  font-weight: 700;
+  border-bottom-color: #fdc012;
+}
+
+section[id][tabindex="-1"]:focus {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gold-gradient-btn:hover,
   .glass-card:hover {

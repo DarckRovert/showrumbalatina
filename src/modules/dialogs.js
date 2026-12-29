@@ -17,7 +17,7 @@ function stopAndClearVideoPlayer(playerWrap) {
     activeVideo.removeAttribute('src');
     activeVideo.load();
   }
-  playerWrap.innerHTML = '';
+  playerWrap.replaceChildren();
 }
 
 export function initDialogs() {
@@ -73,7 +73,7 @@ export function initDialogs() {
   if (photoDialog) {
     photoDialog.addEventListener('close', () => {
       if (photoMediaEl) {
-        photoMediaEl.innerHTML = '';
+        photoMediaEl.replaceChildren();
       }
     });
   }
@@ -166,7 +166,6 @@ export function initDialogs() {
     if (photoOrigLinkEl) photoOrigLinkEl.href = `./images/${base}.jpg`;
 
     if (photoMediaEl) {
-      photoMediaEl.innerHTML = '';
       const picture = document.createElement('picture');
 
       const srcAvif = document.createElement('source');
@@ -185,7 +184,7 @@ export function initDialogs() {
       img.className = 'max-h-[70dvh] w-auto max-w-full h-auto rounded-xl shadow-2xl';
 
       picture.append(srcAvif, srcWebp, img);
-      photoMediaEl.appendChild(picture);
+      photoMediaEl.replaceChildren(picture);
     }
 
     photoDialog.showModal();

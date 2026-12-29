@@ -5,6 +5,7 @@ import { initRepertoireTabs } from './modules/tabs.js';
 import { initQuoteForm } from './modules/quote-form.js';
 import { initShareActions } from './modules/share-qr.js';
 import { initAccordionAndMotion } from './modules/accordion-motion.js';
+import { initScrollspy } from './modules/scrollspy.js';
 
 function buildVideoThumbHtml(video, imgClasses) {
   if (video.posterBase) {
@@ -139,11 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderVideos(category = 'all') {
-    if (!videosGrid) return;
+    if (!videosGrid) return 0;
     if (featuredContainer) {
       featuredContainer.hidden = category !== 'all';
     }
-    videosGrid.innerHTML = '';
 
     const items =
       category === 'all'
@@ -152,12 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
             Array.isArray(v.categories) ? v.categories.includes(category) : v.category === category
           );
 
-    items.forEach((video) => {
+    const cards = items.map((video) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-play-video', video.id);
+      btn.style.viewTransitionName = `vid-${video.id}`;
       const borderAccent = video.recent ? 'border-gold-500/35' : '';
-      btn.className = `reveal-item group glass-card rounded-2xl overflow-hidden text-left flex flex-col justify-between hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 ${borderAccent}`;
+      btn.className = `video-card-item reveal-item group glass-card rounded-2xl overflow-hidden text-left flex flex-col justify-between hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 ${borderAccent}`;
 
       const badgeClass = video.recent
         ? 'bg-gold-400/95 text-black font-extrabold'
@@ -191,30 +192,41 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="text-xs ${video.recent ? 'text-emerald-300/90 font-medium' : 'text-slate-400'}">${formatVideoFooter(video)}</p>
         </div>
       `;
-      videosGrid.appendChild(btn);
+      return btn;
     });
 
+    videosGrid.replaceChildren(...cards);
     return items.length;
   }
 
   renderVideos('all');
 
+  const prefersMotionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
   videoFilters.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.getAttribute('data-video-cat') || 'all';
-      videoFilters.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('bg-gold-500', active);
-        b.classList.toggle('text-black', active);
-        b.classList.toggle('border-gold-500', active);
-        b.classList.toggle('bg-slate-900', !active);
-        b.classList.toggle('text-slate-300', !active);
-        b.classList.toggle('border-slate-800', !active);
-      });
-      const count = renderVideos(cat) || 0;
-      const label = btn.textContent?.trim() || cat;
-      announcer.textContent = `Mostrando ${count} ${count === 1 ? 'video' : 'videos'} en ${label}.`;
+      const applyFilter = () => {
+        videoFilters.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-gold-500', active);
+          b.classList.toggle('text-black', active);
+          b.classList.toggle('border-gold-500', active);
+          b.classList.toggle('bg-slate-900', !active);
+          b.classList.toggle('text-slate-300', !active);
+          b.classList.toggle('border-slate-800', !active);
+        });
+        const count = renderVideos(cat) || 0;
+        const label = btn.textContent?.trim() || cat;
+        announcer.textContent = `Mostrando ${count} ${count === 1 ? 'video' : 'videos'} en ${label}.`;
+      };
+
+      if (document.startViewTransition && prefersMotionQuery.matches) {
+        document.startViewTransition(() => applyFilter());
+      } else {
+        applyFilter();
+      }
     });
   });
 
@@ -231,8 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Renderizado de Servicios con imágenes AVIF / WebP / JPG responsivas
   const srvGrid = document.getElementById('services-grid');
   if (srvGrid) {
-    srvGrid.innerHTML = '';
-    servicesData.forEach((srv) => {
+    const serviceCards = servicesData.map((srv) => {
       const isFeatured = srv.id === 'matrimonios';
       const article = document.createElement('article');
       article.className = `reveal-item ${isFeatured ? 'editorial-frame' : 'glass-card'} rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl`;
@@ -293,8 +304,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </button>
         </div>
       `;
-      srvGrid.appendChild(article);
+      return article;
     });
+
+    srvGrid.replaceChildren(...serviceCards);
   }
 
   // 5B. Chips de ocasión rápida en cotizador
@@ -321,9 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. Inicializar Tabs, Cotizador, Compartir/QR y FAQ + Scroll Motion
+  // 6. Inicializar Tabs, Cotizador, Compartir/QR, FAQ + Scroll Motion y Scrollspy
   initRepertoireTabs();
   initQuoteForm(announcer);
   initShareActions(announcer);
   initAccordionAndMotion();
+  initScrollspy();
 });
