@@ -1,4 +1,4 @@
-# Imágenes de Show Rumba Latina (v4.1.1)
+# Imágenes de Show Rumba Latina (v4.1.2)
 
 Este directorio contiene las imágenes optimizadas para producción (`AVIF`, `WebP`, `JPG`), el banner para redes sociales (`og-image.jpg`, < 300 KB para WhatsApp) y los códigos QR imprimibles (`qr-showrumbalatina.svg` / `.png`).
 
