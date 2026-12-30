@@ -1,4 +1,4 @@
-# Show Rumba Latina — Sitio Web Oficial (v4.1.1)
+# Show Rumba Latina — Sitio Web Oficial (v4.1.2)
 
 Portal web de alto alcance, conversión y difusión audiovisual para la agrupación musical **Show Rumba Latina** (Huancayo, Perú), bajo la dirección de **Jesús Alberto Rojas Ochoa**.
 
@@ -14,14 +14,14 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 * **Contacto Directo / WhatsApp:** `+51 964 966 904`.
 * **Canales Oficiales:**
   * [Facebook Agrupación: /showrumbalatinahuancayo/](https://www.facebook.com/showrumbalatinahuancayo/)
-  * [Facebook Artista: /showrumbalatina/](https://www.facebook.com/showrumbalatina/)
+  * [Facebook Artista (Jesús Rojas Ochoa)](https://www.facebook.com/share/1FhxVgztVE/)
   * [Instagram: @showrumbalatina](https://www.instagram.com/showrumbalatina/)
   * [YouTube: @BETOCANTARO4](https://www.youtube.com/@BETOCANTARO4) (7 presentaciones históricas embebidas)
 * **5 Géneros Verificados:** Cumbia de antología y actual, Salsa & Merengue, Santiago & Folclore del Mantaro, Rock en Español & Hora Loca, y Boleros & Clásicos del Recuerdo (*Camino del Puente*, *Intruso Corazón*, *Loco por ti*, baladas y clásicos románticos en vivo).
 
 ---
 
-## 🚀 Arquitectura v4.1.1 & Estándares Web Modernos ($0.00 Permanente)
+## 🚀 Arquitectura v4.1.2 & Estándares Web Modernos ($0.00 Permanente)
 * **Estándares Modern Web Guidance (`legacy-scan`: 0 hallazgos):**
   * **DOM seguro (`replaceChildren()`):** Cero `.innerHTML = ''` en `src/` (compatible con Trusted Types).
   * **View Transitions en Videoteca:** `document.startViewTransition` con `view-transition-class: video-card` al filtrar categorías (respetando `prefers-reduced-motion`).
@@ -37,7 +37,7 @@ Portal web de alto alcance, conversión y difusión audiovisual para la agrupaci
 * **4 Modales `<dialog>` nativos:** Reproductor de video (`#video-modal`), Código QR (`#qr-modal`), Diploma del Congreso (`#diploma-modal`) y Visor Fotográfico (`#photo-modal`), todos con `closedby="any"` y fallback de light dismiss para Safari.
 * **Repertorio Accesible (`tabs`):** Pestañas en una sola fila con `focusgroup="tablist nomemory"`, bordes difuminados por scroll, paneles `hidden="until-found"` con `beforematch` y fallback de teclado para Safari/Firefox.
 * **Cotizador Inteligente & Kit Viral:** Fecha mínima en zona horaria `America/Lima`, formato `es-PE`, validación `:user-invalid` sincronizada con `aria-invalid`, descarga de contacto `.vcf` (vCard), botón Web Share y Código QR SVG/PNG imprimible (`errorCorrectionLevel: 'H'`).
-* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (`99 KB`, < 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml` (`lastmod: 2026-12-29`), `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
+* **SEO Técnico:** Triple bloque JSON-LD (`MusicGroup`, `FAQPage`, `VideoObject`), `og-image.jpg` (`99 KB`, < 300 KB para WhatsApp/Facebook), `robots.txt`, `sitemap.xml` (`lastmod: 2026-12-30`), `manifest.webmanifest`, iconos PWA (`180/192/512`) y `404.html` seguro.
 * **Soberanía Anti-Billing ($0.00):** Sin `.github/workflows/`; compilación local en CPU y despliegue directo por CLI (`gh-pages`).
 
 ---
@@ -104,6 +104,7 @@ npm run deploy:all
 ---
 
 ## 📜 Historial de Versiones
+* **`v4.1.2`:** Enlace y etiqueta de Facebook Artista actualizados a la página oficial de Jesús Alberto Rojas Ochoa (`https://www.facebook.com/share/1FhxVgztVE/`) en HTML, JSON-LD, vCard, `sitemap.xml`, auditoría y docs.
 * **`v4.1.1` (`a56629c`):** Chips rápidos de ocasión sincronizados bidireccionalmente con `#event-type` y tarjetas de servicios; fallback `scrollspy` aislado por `<nav>` y cabecera de imágenes unificada.
 * **`v4.1` (`3ff6022`):** `replaceChildren()` (0 hallazgos `legacy-scan`), View Transitions en filtros de videoteca, `content-visibility: auto` bajo el pliegue y Scrollspy nativo (`scroll-target-group`).
 * **`v4.0` (`fa2d28b`):** Nuevos videos *Forasterito* (estreno destacado) y *Esta Distancia* (salsa al aire libre) — 15 videos totales (`57.87 MB`), sección `#garantia` (*Reserva en 3 Pasos*), Hero comercial y barra sticky móvil.

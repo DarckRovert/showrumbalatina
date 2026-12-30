@@ -117,7 +117,8 @@ def main() -> int:
     check("og-image.jpg" in html and "og-image.png" not in html, "OpenGraph apunta a og-image.jpg (sin referencias a og-image.png)")
     check('pattern=".*\\S.*\\S.*"' in html, "Validación anti-espacios (pattern) presente en formulario")
     check("https://www.youtube.com/@BETOCANTARO4" in html, "Canal oficial YouTube @BETOCANTARO4 incluido")
-    check("https://www.facebook.com/showrumbalatina/" in html, "Página oficial Facebook Artista /showrumbalatina/ incluida")
+    check("https://www.facebook.com/share/1FhxVgztVE/" in html, "Página oficial Facebook Artista (Jesús Rojas Ochoa) incluida")
+    check("https://www.facebook.com/showrumbalatina/" not in html, "Enlace antiguo facebook.com/showrumbalatina/ eliminado de HTML")
     check("Congreso de la República" in html_unescaped, "Reconocimiento del Congreso de la República presente en HTML")
     check('"Beto"' not in html_unescaped and "'Beto'" not in html_unescaped and "“Beto”" not in html_unescaped, "Nombre formal completo sin apodo 'Beto' entrecomillado")
 
@@ -140,7 +141,7 @@ def main() -> int:
 
     with open("dist/sitemap.xml", "r", encoding="utf-8") as smf:
         sitemap_txt = smf.read()
-    check("2026-12-29" in sitemap_txt, "dist/sitemap.xml actualizado con lastmod 2026-12-29")
+    check("2026-12-30" in sitemap_txt, "dist/sitemap.xml actualizado con lastmod 2026-12-30")
 
     check('id="garantia"' in html, "Sección #garantia de conversión presente en dist/index.html")
     check('id="scroll-progress"' in html, "Indicador #scroll-progress presente en dist/index.html")
@@ -180,7 +181,8 @@ def main() -> int:
             elif parsed.get("@type") == "MusicGroup":
                 check(bool(parsed.get("award")), "MusicGroup JSON-LD incluye propiedad 'award'")
                 same_as = parsed.get("sameAs", [])
-                check("https://www.facebook.com/showrumbalatina/" in same_as, "MusicGroup sameAs incluye Facebook Artista /showrumbalatina/")
+                check("https://www.facebook.com/share/1FhxVgztVE/" in same_as, "MusicGroup sameAs incluye Facebook Artista (Jesús Rojas Ochoa)")
+                check("https://www.facebook.com/showrumbalatina/" not in same_as, "MusicGroup sameAs libre de facebook.com/showrumbalatina/")
                 check("https://www.facebook.com/showrumbalatinahuancayo/" in same_as, "MusicGroup sameAs incluye Facebook Agrupación")
         except Exception as exc:
             check(False, f"JSON-LD bloque #{idx} inválido: {exc}")
@@ -211,6 +213,12 @@ def main() -> int:
     check(".replaceChildren(" in main_js, "main.js usa .replaceChildren() sin innerHTML vacío")
     check(".innerHTML = ''" not in main_js and '.innerHTML = ""' not in main_js, "main.js libre de innerHTML = ''")
     check("startViewTransition" in main_js, "main.js usa startViewTransition para filtros de videoteca")
+
+    with open("src/modules/quote-form.js", "r", encoding="utf-8") as f:
+        vcard_js = f.read()
+    check("https://www.facebook.com/share/1FhxVgztVE/" in vcard_js, "quote-form.js vCard incluye Facebook Artista actualizado")
+    check("facebook.com/showrumbalatina/" not in vcard_js, "quote-form.js libre de facebook.com/showrumbalatina/")
+    check("Facebook Artista: /showrumbalatina/" not in vcard_js, "quote-form.js libre de etiqueta antigua /showrumbalatina/")
 
     with open("src/modules/tabs.js", "r", encoding="utf-8") as f:
         tabs_js = f.read()
